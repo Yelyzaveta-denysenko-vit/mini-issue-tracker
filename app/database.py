@@ -84,6 +84,17 @@ class Database:
             row = conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues WHERE id = ?", (issue_id,)).fetchone()
             return dict(row) if row else None
 
+    _UPDATABLE = ("title", "description", "priority", "assignee_id", "status")
+
+    def update_issue(self, issue_id: int, changes: dict) -> dict:
+        """Один параметризований UPDATE в одній транзакції. Назви колонок — лише з білого списку."""
+        cols = [c for c in self._UPDATABLE if c in changes]
+        if cols:
+            assignments = ", ".join(f"{c} = ?" for c in cols)
+            with self.connect() as conn:
+                conn.execute(f"UPDATE issues SET {assignments} WHERE id = ?", [changes[c] for c in cols] + [issue_id])
+        return self.get_issue(issue_id)
+
     def list_issues(self) -> list[dict]:
         with self.connect() as conn:
             return [dict(r) for r in conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues ORDER BY id")]

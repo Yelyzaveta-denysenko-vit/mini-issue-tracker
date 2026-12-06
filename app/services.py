@@ -28,6 +28,9 @@ class Invalid(ServiceError):
     code = "validation_error"
 
 
+ALLOWED_TRANSITIONS = {("OPEN", "IN_PROGRESS"), ("OPEN", "CLOSED"), ("IN_PROGRESS", "CLOSED")}
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
@@ -54,6 +57,28 @@ class IssueService:
         if priority is not None:
             issues = [i for i in issues if matches_priority(i, priority)]
         return issues
+
+    # --- зріз B ---------------------------------------------------------------
+    def update_issue(self, issue_id: int, changes: dict) -> dict:
+        """Часткове оновлення (requirements.md, розділ 6). Порядок перевірок 422 → 404 → 409;
+        зміни записуються одним UPDATE лише після всіх перевірок (атомарність)."""
+        assignee = changes.get("assignee_id")
+        if assignee is not None and not self.db.user_exists(assignee):
+            raise Invalid("unknown user", field="assignee_id")
+        issue = self.get_issue(issue_id)
+        if issue["status"] == "CLOSED":
+            raise Conflict("closed issue cannot be edited")
+        return self.db.update_issue(issue_id, changes)
+
+    def change_status(self, issue_id: int, target: str) -> dict:
+        """Матриця переходів (requirements.md, розділ 5.1)."""
+        issue = self.get_issue(issue_id)
+        current = issue["status"]
+        if current == target:
+            return issue  # повтор поточного статусу — 200 без змін
+        if (current, target) not in ALLOWED_TRANSITIONS:
+            raise Conflict(f"transition {current} -> {target} is not allowed")
+        return self.db.update_issue(issue_id, {"status": target})
 
     # --- зріз C ---------------------------------------------------------------
     def add_comment(self, issue_id: int, author_id: int, text: str) -> dict:

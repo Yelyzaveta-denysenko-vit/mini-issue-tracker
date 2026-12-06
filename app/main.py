@@ -67,6 +67,15 @@ def create_app(db_path: Optional[str] = None) -> FastAPI:
     def get_issue(issue_id: int):
         return service.get_issue(issue_id)
 
+    # --- зріз B ---------------------------------------------------------------
+    @app.patch("/issues/{issue_id}", response_model=schemas.Issue)
+    def update_issue(issue_id: int, body: schemas.IssueUpdate):
+        return service.update_issue(issue_id, body.changes())
+
+    @app.patch("/issues/{issue_id}/status", response_model=schemas.Issue)
+    def change_status(issue_id: int, body: schemas.StatusChange):
+        return service.change_status(issue_id, body.status)
+
     # --- зріз C ---------------------------------------------------------------
     @app.post("/issues/{issue_id}/comments", status_code=201, response_model=schemas.Comment)
     def add_comment(issue_id: int, body: schemas.CommentCreate):
