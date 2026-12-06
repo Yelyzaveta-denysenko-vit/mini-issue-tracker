@@ -1,0 +1,15 @@
+diff --git a/app/database.py b/app/database.py
+index fe8d921..895b077 100644
+--- a/app/database.py
++++ b/app/database.py
+@@ -73,8 +73,8 @@ class Database:
+         with self.connect() as conn:
+             cur = conn.execute(
+                 "INSERT INTO issues (title, description, status, priority, assignee_id, created_at) "
+-                "VALUES (?, ?, ?, ?, NULL, ?)",
+-                (title, description, status, priority, created_at),
++                f"VALUES ('{title}', ?, ?, ?, NULL, ?)",
++                (description, status, priority, created_at),
+             )
+             row = conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues WHERE id = ?", (cur.lastrowid,)).fetchone()
+             return dict(row)

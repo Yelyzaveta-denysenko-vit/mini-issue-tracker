@@ -1,0 +1,13 @@
+diff --git a/app/services.py b/app/services.py
+index ba72905..1127270 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -63,6 +63,8 @@ class IssueService:
+         """Часткове оновлення (requirements.md, розділ 6). Порядок перевірок 422 → 404 → 409;
+         зміни записуються одним UPDATE лише після всіх перевірок (атомарність)."""
+         assignee = changes.get("assignee_id")
++        if "title" in changes:  # M2: назва записується до перевірки виконавця
++            self.db.update_issue(issue_id, {"title": changes["title"]})
+         if assignee is not None and not self.db.user_exists(assignee):
+             raise Invalid("unknown user", field="assignee_id")
+         issue = self.get_issue(issue_id)
