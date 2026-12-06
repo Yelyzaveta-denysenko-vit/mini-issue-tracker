@@ -32,3 +32,11 @@ def test_comment_unknown_author_or_issue(client, make_issue):
     assert bad_author.json()["details"][0]["field"] == "author_id"
     assert client.post("/issues/999/comments", json={"author_id": 1, "text": "hi"}).status_code == 404
     assert client.get("/issues/999/comments").status_code == 404
+
+
+def test_comment_on_closed_issue_allowed(client, make_issue):
+    """T12, AC-06-04."""
+    issue = make_issue()
+    client.patch(f"/issues/{issue['id']}/status", json={"status": "CLOSED"})
+    resp = client.post(f"/issues/{issue['id']}/comments", json={"author_id": 2, "text": "Post-mortem"})
+    assert resp.status_code == 201

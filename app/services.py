@@ -66,9 +66,9 @@ class IssueService:
         if assignee is not None and not self.db.user_exists(assignee):
             raise Invalid("unknown user", field="assignee_id")
         issue = self.get_issue(issue_id)
-        if issue["status"] == "CLOSED":
+        if issue["status"] == "CLOSED" or not self.db.update_issue(issue_id, changes, not_status="CLOSED"):
             raise Conflict("closed issue cannot be edited")
-        return self.db.update_issue(issue_id, changes)
+        return self.get_issue(issue_id)
 
     def change_status(self, issue_id: int, target: str) -> dict:
         """Матриця переходів (requirements.md, розділ 5.1)."""
@@ -78,7 +78,9 @@ class IssueService:
             return issue  # повтор поточного статусу — 200 без змін
         if (current, target) not in ALLOWED_TRANSITIONS:
             raise Conflict(f"transition {current} -> {target} is not allowed")
-        return self.db.update_issue(issue_id, {"status": target})
+        if not self.db.update_issue(issue_id, {"status": target}, where_status=current):
+            raise Conflict("issue status changed concurrently, retry the request")
+        return self.get_issue(issue_id)
 
     # --- зріз C ---------------------------------------------------------------
     def add_comment(self, issue_id: int, author_id: int, text: str) -> dict:

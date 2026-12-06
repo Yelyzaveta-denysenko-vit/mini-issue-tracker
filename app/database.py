@@ -86,14 +86,24 @@ class Database:
 
     _UPDATABLE = ("title", "description", "priority", "assignee_id", "status")
 
-    def update_issue(self, issue_id: int, changes: dict) -> dict:
-        """Один параметризований UPDATE в одній транзакції. Назви колонок — лише з білого списку."""
+    def update_issue(self, issue_id: int, changes: dict, where_status: str | None = None,
+                     not_status: str | None = None) -> bool:
+        """Один параметризований UPDATE. Умова на статус перевіряється в тому ж запиті, що й запис,
+        тож між перевіркою стану й записом заявку не можна закрити. Назви колонок — з білого списку.
+        Повертає False, якщо умова не виконалась (рядок не змінено)."""
         cols = [c for c in self._UPDATABLE if c in changes]
-        if cols:
-            assignments = ", ".join(f"{c} = ?" for c in cols)
-            with self.connect() as conn:
-                conn.execute(f"UPDATE issues SET {assignments} WHERE id = ?", [changes[c] for c in cols] + [issue_id])
-        return self.get_issue(issue_id)
+        if not cols:
+            return True
+        sql = f"UPDATE issues SET {', '.join(f'{c} = ?' for c in cols)} WHERE id = ?"
+        params = [changes[c] for c in cols] + [issue_id]
+        if where_status is not None:
+            sql += " AND status = ?"
+            params.append(where_status)
+        if not_status is not None:
+            sql += " AND status <> ?"
+            params.append(not_status)
+        with self.connect() as conn:
+            return conn.execute(sql, params).rowcount == 1
 
     def list_issues(self) -> list[dict]:
         with self.connect() as conn:

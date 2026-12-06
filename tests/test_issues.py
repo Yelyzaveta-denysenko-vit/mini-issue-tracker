@@ -207,9 +207,14 @@ def test_invalid_status_value_422(client, make_issue, body):
     assert client.patch(f"/issues/{issue['id']}/status", json=body).status_code == 422
 
 
-def test_comment_on_closed_issue_allowed(client, make_issue):
-    """T12, AC-06-04."""
-    issue = make_issue()
+
+def test_edit_rejected_if_closed_between_check_and_write(client, make_issue, monkeypatch):
+    """Рев'ю AI-draft: перевірка стану й запис — один умовний UPDATE.
+    Імітуємо застарілий стан: сервіс бачить OPEN, а в БД заявка вже CLOSED."""
+    issue = make_issue(title="Race")
     client.patch(f"/issues/{issue['id']}/status", json={"status": "CLOSED"})
-    resp = client.post(f"/issues/{issue['id']}/comments", json={"author_id": 2, "text": "Post-mortem"})
-    assert resp.status_code == 201
+    from app import services
+    monkeypatch.setattr(services.IssueService, "get_issue", lambda self, _id: {**issue, "status": "OPEN"})
+    assert client.patch(f"/issues/{issue['id']}", json={"title": "Sneaky edit"}).status_code == 409
+    monkeypatch.undo()
+    assert client.get(f"/issues/{issue['id']}").json()["title"] == "Race"
