@@ -1,0 +1,37 @@
+Source,UIR-ID,Screen/State,Control or annotation,Test ID,Verification level
+AC-01.1,UIR-01,M-01,C-M1-1 Title; C-M1-2 Description,TC-03,M+P
+AC-01.2,UIR-02,M-01,validation «Title is required»,TC-04,M+P
+AC-01.3,UIR-03,M-01,validation «Description is required» (D-10),TC-05,M+P
+AC-01.4,UIR-04,S-02-A; S-03,new row Status Open; Author; Created at,TC-03,P (I: унікальний ID і author)
+AC-01.5,UIR-05,S-02-A; S-03,Priority «Not Set»,TC-03,M+P
+AC-02.1,UIR-06,S-02-A,issue table,TC-01,M+P
+AC-02.2,UIR-07,S-02-A,columns ID/Title/Status/Priority/Assignee,TC-01,M
+AC-02.3,UIR-08,S-02-A → S-03,C-02-3 row,TC-07,P
+AC-02.4,UIR-09,S-03,detail fields,TC-07,M
+AC-02.5,UIR-10,S-02-C,«No issues yet»,TC-02,M
+US-03 п.1,UIR-11,S-03,C-03-2 single select,TC-08,M+P
+US-03 п.2,UIR-12,S-03,C-03-2 options = team members,TC-08,M (I: серверна перевірка)
+US-03 п.3,UIR-13,S-03,C-03-2/03-3 disabled for TM,TC-09,M (I: серверна авторизація)
+US-03 п.4,UIR-14,S-03; S-02-A,Assignee field and column,TC-08,M+P
+AC-04.1,UIR-15,S-03,C-03-4 options Low/Normal/High/Critical,TC-10,M
+AC-04.2,UIR-16,S-03,C-03-4/03-5 disabled for TM,TC-09,M (I)
+AC-05.1,UIR-17,S-02-A; S-03,Status everywhere,TC-01,M
+AC-05.2,UIR-18,S-03,Status field,TC-07,M
+AC-05.3,UIR-19,S-02-A,Status column,TC-01,M
+AC-06.1,UIR-20,S-03,«Comment cannot be empty»,TC-15,M+P
+AC-06.2,UIR-21,S-03,C-03-10 new entry,TC-14,P (I: збереження)
+AC-06.3,UIR-22,S-03,comment author,TC-14,M
+AC-06.4,UIR-23,S-03,comment created at,TC-14,M
+AC-06.5,UIR-24,S-03,«Comment was not saved. Try again.»,TC-16,M+P (симуляція)
+AC-07.1,UIR-25,S-02-A,new issue Status Open,TC-03,P
+AC-07.2,UIR-26,S-03; REF-01,4 statuses in state reference,TC-11,M
+AC-07.3,UIR-27,S-03,status after Apply,TC-11,P (I: збереження)
+AC-07.4,UIR-28,S-03,C-03-6/03-7 disabled for non-assignee incl. TL,TC-12,M (I)
+AC-07.5,UIR-29,S-03,C-03-6 only allowed targets; Closed disabled,TC-13,M
+AC-08.1,UIR-30,S-02-B,High+not Closed present,TC-06,M
+AC-08.2,UIR-31,S-02-B,Critical+not Closed present,TC-06,M
+AC-08.3,UIR-32,S-02-B,Low/Normal absent,TC-06,M
+AC-08.4,UIR-33,S-02-B,Closed absent,TC-06,M
+BR-08.1,UIR-34,S-03; REF-01,transition matrix,TC-11; TC-13,M+P
+BR-09.1,UIR-35,S-02-B,High+Resolved present,TC-06,M
+# Coverage: 33/33 AC of US-01..US-08 mapped

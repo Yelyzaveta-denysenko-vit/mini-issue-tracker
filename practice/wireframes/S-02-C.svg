@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900"><title>S-02-C</title><rect width="100%" height="100%" fill="#fff"/><rect id="Header" x="0" y="0" width="1440" height="64" rx="0" fill="#eee" stroke="#eee"/>
+<text x="32" y="40" font-family="Inter, Arial, sans-serif" font-size="20" fill="#222" font-weight="700" text-anchor="start">Mini Issue Tracker</text>
+<text x="1408" y="40" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="end">Signed in: Agent A (Team Member)</text>
+<text x="32" y="120" font-family="Inter, Arial, sans-serif" font-size="28" fill="#222" font-weight="700" text-anchor="start">Issues</text>
+<rect id="Tab / All" x="32" y="140" width="130" height="40" rx="4" fill="#222" stroke="#222"/>
+<text x="97" y="166" font-family="Inter, Arial, sans-serif" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">All</text>
+<rect id="Tab / Important" x="172" y="140" width="130" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="237" y="166" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="600" text-anchor="middle">Important</text>
+<rect id="Button / New Issue" x="1278" y="140" width="130" height="40" rx="4" fill="#222" stroke="#222"/>
+<text x="1343.0" y="166" font-family="Inter, Arial, sans-serif" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">New Issue</text>
+<rect id="Table header" x="32" y="200" width="1376" height="48" rx="0" fill="#eee" stroke="#bbb"/>
+<text x="44" y="230" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">ID</text>
+<text x="122" y="230" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Title</text>
+<text x="772" y="230" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Status</text>
+<text x="972" y="230" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Priority</text>
+<text x="1172" y="230" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Assignee</text>
+<rect id="Empty state" x="32" y="248" width="1376" height="200" rx="0" fill="#fff" stroke="#bbb"/>
+<text x="720.0" y="340" font-family="Inter, Arial, sans-serif" font-size="18" fill="#777" font-weight="400" text-anchor="middle">No issues yet</text>
+<text x="720.0" y="372" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="middle">Create the first issue with “New Issue”.</text></svg>

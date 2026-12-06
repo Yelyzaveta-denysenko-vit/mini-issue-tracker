@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250"><title>REF-01</title><rect width="100%" height="100%" fill="#fff"/><text x="32" y="48" font-family="Inter, Arial, sans-serif" font-size="24" fill="#222" font-weight="700" text-anchor="start">REF-01 · Review notes (not part of the product UI)</text>
+<rect id="Context / Team Member — not assignee" x="20" y="80" width="420" height="400" rx="4" fill="#fff" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="32" y="112" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Team Member — not assignee</text>
+<text x="32" y="140" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Assignee</text>
+<rect id="Field / Assignee" x="32" y="148" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="44" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">Agent B</text>
+<rect id="Button / Apply" x="304" y="150" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="344.0" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="32" y="214" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only Team Lead can assign</text>
+<text x="32" y="240" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Priority</text>
+<rect id="Field / Priority" x="32" y="248" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="44" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">High</text>
+<rect id="Button / Apply" x="304" y="250" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="344.0" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="32" y="314" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only Team Lead can set priority</text>
+<text x="32" y="340" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Resolved)</text>
+<rect id="Field / Status (current: Resolved)" x="32" y="348" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="44" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">Resolved</text>
+<rect id="Button / Apply" x="304" y="350" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="344.0" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="32" y="414" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only the assignee can change status</text>
+<rect id="Context / Team Member — assignee" x="460" y="80" width="420" height="400" rx="4" fill="#fff" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="472" y="112" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Team Member — assignee</text>
+<text x="472" y="140" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Assignee</text>
+<rect id="Field / Assignee" x="472" y="148" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="484" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">Agent B</text>
+<rect id="Button / Apply" x="744" y="150" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="784.0" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="472" y="214" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only Team Lead can assign</text>
+<text x="472" y="240" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Priority</text>
+<rect id="Field / Priority" x="472" y="248" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="484" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">High</text>
+<rect id="Button / Apply" x="744" y="250" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="784.0" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="472" y="314" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only Team Lead can set priority</text>
+<text x="472" y="340" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Resolved)</text>
+<rect id="Field / Status (current: Resolved)" x="472" y="348" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="484" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Closed</text>
+<rect id="Button / Apply" x="744" y="350" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="784.0" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="472" y="414" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Allowed: Closed, In Progress</text>
+<rect id="Context / Team Lead — not assignee" x="900" y="80" width="420" height="400" rx="4" fill="#fff" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="912" y="112" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Team Lead — not assignee</text>
+<text x="912" y="140" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Assignee</text>
+<rect id="Field / Assignee" x="912" y="148" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="924" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Agent B</text>
+<rect id="Button / Apply" x="1184" y="150" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1224.0" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="912" y="240" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Priority</text>
+<rect id="Field / Priority" x="912" y="248" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="924" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">High</text>
+<rect id="Button / Apply" x="1184" y="250" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1224.0" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="912" y="340" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Resolved)</text>
+<rect id="Field / Status (current: Resolved)" x="912" y="348" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="924" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">Resolved</text>
+<rect id="Button / Apply" x="1184" y="350" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="1224.0" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="912" y="414" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Only the assignee can change status</text>
+<rect id="Context / Team Lead — assignee" x="1340" y="80" width="420" height="400" rx="4" fill="#fff" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="1352" y="112" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="600" text-anchor="start">Team Lead — assignee</text>
+<text x="1352" y="140" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Assignee</text>
+<rect id="Field / Assignee" x="1352" y="148" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="1364" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Agent B</text>
+<rect id="Button / Apply" x="1624" y="150" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1664.0" y="176" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="1352" y="240" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Priority</text>
+<rect id="Field / Priority" x="1352" y="248" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="1364" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">High</text>
+<rect id="Button / Apply" x="1624" y="250" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1664.0" y="276" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="1352" y="340" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Resolved)</text>
+<rect id="Field / Status (current: Resolved)" x="1352" y="348" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="1364" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Closed</text>
+<rect id="Button / Apply" x="1624" y="350" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1664.0" y="376" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="1352" y="414" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Allowed: Closed, In Progress</text>
+<text x="32" y="540" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222" font-weight="700" text-anchor="start">Status control by current status (assignee view)</text>
+<text x="32" y="582" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Open)</text>
+<rect id="Field / Status (current: Open)" x="32" y="590" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="44" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">In Progress</text>
+<rect id="Button / Apply" x="304" y="592" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="344.0" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="32" y="656" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Allowed: In Progress</text>
+<text x="472" y="582" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: In Progress)</text>
+<rect id="Field / Status (current: In Progress)" x="472" y="590" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="484" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Resolved</text>
+<rect id="Button / Apply" x="744" y="592" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="784.0" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="472" y="656" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Allowed: Resolved</text>
+<text x="912" y="582" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Resolved)</text>
+<rect id="Field / Status (current: Resolved)" x="912" y="590" width="260" height="44" rx="4" fill="#fff" stroke="#777"/>
+<text x="924" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">In Progress</text>
+<rect id="Button / Apply" x="1184" y="592" width="80" height="40" rx="4" fill="#fff" stroke="#222"/>
+<text x="1224.0" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="middle">Apply</text>
+<text x="912" y="656" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Allowed: In Progress, Closed</text>
+<text x="1352" y="582" font-family="Inter, Arial, sans-serif" font-size="14" fill="#777" font-weight="400" text-anchor="start">Status (current: Closed)</text>
+<rect id="Field / Status (current: Closed)" x="1352" y="590" width="260" height="44" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="1364" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="start">Closed</text>
+<rect id="Button / Apply" x="1624" y="592" width="80" height="40" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="1664.0" y="618" font-family="Inter, Arial, sans-serif" font-size="15" fill="#bbb" font-weight="400" text-anchor="middle">Apply</text>
+<text x="1352" y="656" font-family="Inter, Arial, sans-serif" font-size="13" fill="#777" font-weight="400" text-anchor="start">Closed issue has no further transitions</text>
+<text x="32" y="730" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Transitions (BR-08.1): Open → In Progress · In Progress → Resolved · Resolved → Closed · Resolved → In Progress. Closed: none.</text>
+<text x="32" y="760" font-family="Inter, Arial, sans-serif" font-size="15" fill="#222" font-weight="400" text-anchor="start">Important = priority ∈ {High, Critical} AND status ≠ Closed (Resolved stays Important; Not Set is not Important).</text>
+<text x="32" y="820" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222" font-weight="700" text-anchor="start">Empty / error examples</text>
+<rect id="Message / No important open issues" x="32" y="846" width="420" height="56" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="48" y="880" font-family="Inter, Arial, sans-serif" font-size="15" fill="#777" font-weight="400" text-anchor="start">No important open issues</text>
+<rect id="Message / No comments yet" x="472" y="846" width="420" height="56" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="488" y="880" font-family="Inter, Arial, sans-serif" font-size="15" fill="#777" font-weight="400" text-anchor="start">No comments yet</text>
+<rect id="Message / Comment cannot be empty" x="912" y="846" width="420" height="56" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="928" y="880" font-family="Inter, Arial, sans-serif" font-size="15" fill="#c33" font-weight="400" text-anchor="start">Comment cannot be empty</text>
+<rect id="Message / Comment was not saved. Try again." x="1352" y="846" width="420" height="56" rx="4" fill="#eee" stroke="#bbb"/>
+<text x="1368" y="880" font-family="Inter, Arial, sans-serif" font-size="15" fill="#c33" font-weight="400" text-anchor="start">Comment was not saved. Try again.</text>
+<text x="32" y="960" font-family="Inter, Arial, sans-serif" font-size="15" fill="#777" font-weight="400" text-anchor="start">Simulation note (D-08): sample data and fixed results; no real login, database or server-side permission check.</text></svg>
