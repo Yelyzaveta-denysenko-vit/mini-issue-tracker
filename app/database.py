@@ -65,3 +65,44 @@ class Database:
     def user_exists(self, user_id: int) -> bool:
         with self.connect() as conn:
             return conn.execute("SELECT 1 FROM users WHERE id = ?", (user_id,)).fetchone() is not None
+
+    # --- issues ----------------------------------------------------------------
+    _ISSUE_COLS = "id, title, description, status, priority, assignee_id, created_at"
+
+    def insert_issue(self, title: str, description: str, status: str, priority: str, created_at: str) -> dict:
+        with self.connect() as conn:
+            cur = conn.execute(
+                "INSERT INTO issues (title, description, status, priority, assignee_id, created_at) "
+                "VALUES (?, ?, ?, ?, NULL, ?)",
+                (title, description, status, priority, created_at),
+            )
+            row = conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues WHERE id = ?", (cur.lastrowid,)).fetchone()
+            return dict(row)
+
+    def get_issue(self, issue_id: int) -> dict | None:
+        with self.connect() as conn:
+            row = conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues WHERE id = ?", (issue_id,)).fetchone()
+            return dict(row) if row else None
+
+    def list_issues(self) -> list[dict]:
+        with self.connect() as conn:
+            return [dict(r) for r in conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues ORDER BY id")]
+
+    # --- comments --------------------------------------------------------------
+    _COMMENT_COLS = "id, issue_id, author_id, text, created_at"
+
+    def insert_comment(self, issue_id: int, author_id: int, text: str, created_at: str) -> dict:
+        with self.connect() as conn:
+            cur = conn.execute(
+                "INSERT INTO comments (issue_id, author_id, text, created_at) VALUES (?, ?, ?, ?)",
+                (issue_id, author_id, text, created_at),
+            )
+            row = conn.execute(f"SELECT {self._COMMENT_COLS} FROM comments WHERE id = ?", (cur.lastrowid,)).fetchone()
+            return dict(row)
+
+    def list_comments(self, issue_id: int) -> list[dict]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                f"SELECT {self._COMMENT_COLS} FROM comments WHERE issue_id = ? ORDER BY id", (issue_id,)
+            )
+            return [dict(r) for r in rows]
