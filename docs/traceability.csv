@@ -1,33 +1,33 @@
-FR,User Story,Acceptance criteria,Component,API,Future test
-FR-01,US-01,AC-01-01,service.create_issue,POST /issues,test_create_issue_defaults
-FR-01,US-01,AC-01-02,schemas.IssueCreate,POST /issues,test_title_trimmed_boundaries_3
-FR-01,US-01,AC-01-03,schemas.IssueCreate,POST /issues,test_title_and_description_max_length
-FR-01,US-01,AC-01-04,schemas.IssueCreate,POST /issues,test_create_rejects_system_fields
-FR-02,US-02,AC-02-01,service.list_issues,GET /issues,test_filter_status_and_priority_and
-FR-02,US-02,AC-02-02,service.list_issues,GET /issues,test_filter_no_match_returns_empty
-FR-02,US-02,AC-02-03,routes.list_issues,GET /issues,test_filter_invalid_value_422
-FR-02,US-02,AC-02-04,db.list_issues,GET /issues,test_list_in_creation_order
-FR-02,US-02,AC-02-05,service.get_issue,GET /issues/{id},test_get_missing_issue_404
-FR-03,US-03,AC-03-01,service.update_issue,PATCH /issues/{id},test_patch_changes_only_given_field
-FR-03,US-03,AC-03-02,service.update_issue,PATCH /issues/{id},test_patch_atomic_on_partial_error
-FR-03,US-03,AC-03-03,schemas.IssueUpdate,PATCH /issues/{id},test_patch_empty_body_422
-FR-03,US-03,AC-03-04,schemas.IssueUpdate,PATCH /issues/{id},test_patch_unknown_or_status_field_422
-FR-03,US-03,AC-03-05,service.update_issue,PATCH /issues/{id},test_patch_closed_issue_409
-FR-04,US-04,AC-04-01,service.change_status,PATCH /issues/{id}/status,test_allowed_transitions
-FR-04,US-04,AC-04-02,service.change_status,PATCH /issues/{id}/status,test_closed_cannot_reopen
-FR-04,US-04,AC-04-03,service.change_status,PATCH /issues/{id}/status,test_same_status_is_noop
-FR-04,US-04,AC-04-04,service.change_status,PATCH /issues/{id}/status,test_in_progress_cannot_go_back
-FR-04,US-04,AC-04-05,schemas.StatusChange,PATCH /issues/{id}/status,test_invalid_status_value_422
-FR-05,US-05,AC-05-01,service.update_issue,PATCH /issues/{id},test_assign_user
-FR-05,US-05,AC-05-02,service.update_issue,PATCH /issues/{id},test_unassign_with_null
-FR-05,US-05,AC-05-03,schemas.IssueUpdate,PATCH /issues/{id},test_unknown_assignee_422
-FR-05,US-05,AC-05-04,routes.list_users,GET /users,test_users_list_two
-FR-06,US-06,AC-06-01,service.add_comment,POST /issues/{id}/comments,test_add_comment
-FR-06,US-06,AC-06-02,schemas.CommentCreate,POST /issues/{id}/comments,test_comment_text_boundaries
-FR-06,US-06,AC-06-03,service.add_comment,POST /issues/{id}/comments,test_comment_unknown_author_or_issue
-FR-06,US-06,AC-06-04,service.add_comment,POST /issues/{id}/comments,test_comment_on_closed_issue_allowed
-FR-06,US-06,AC-06-05,db.list_comments,GET /issues/{id}/comments,test_comments_in_creation_order
-FR-07,US-07,AC-07-01,db,all,test_data_survives_restart
-FR-07,US-07,AC-07-02,routes,all,test_malformed_json_422
+FR,User Story,Acceptance criteria,Component,API,Test (LR2)
+FR-01,US-01,AC-01-01,service.create_issue,POST /issues,tests/test_issues.py::test_create_issue_defaults
+FR-01,US-01,AC-01-02,schemas.IssueCreate,POST /issues,tests/test_issues.py::test_title_trimmed_boundaries
+FR-01,US-01,AC-01-03,schemas.IssueCreate,POST /issues,tests/test_issues.py::test_title_trimmed_boundaries + test_description_max_length
+FR-01,US-01,AC-01-04,schemas.IssueCreate,POST /issues,tests/test_issues.py::test_create_rejects_system_fields
+FR-02,US-02,AC-02-01,service.list_issues,GET /issues,tests/test_filters.py::test_filter_status_and_priority_is_and
+FR-02,US-02,AC-02-02,service.list_issues,GET /issues,tests/test_filters.py::test_filter_no_match_returns_empty
+FR-02,US-02,AC-02-03,routes.list_issues,GET /issues,tests/test_filters.py::test_filter_invalid_value_422
+FR-02,US-02,AC-02-04,db.list_issues,GET /issues,tests/test_issues.py::test_list_and_get_match_created
+FR-02,US-02,AC-02-05,service.get_issue,GET /issues/{id},tests/test_issues.py::test_list_and_get_match_created
+FR-03,US-03,AC-03-01,service.update_issue,PATCH /issues/{id},tests/test_issues.py::test_patch_changes_only_given_field
+FR-03,US-03,AC-03-02,service.update_issue,PATCH /issues/{id},tests/test_issues.py::test_patch_atomic_on_partial_error
+FR-03,US-03,AC-03-03,schemas.IssueUpdate,PATCH /issues/{id},tests/test_issues.py::test_patch_empty_unknown_or_status_field_422
+FR-03,US-03,AC-03-04,schemas.IssueUpdate,PATCH /issues/{id},tests/test_issues.py::test_patch_empty_unknown_or_status_field_422
+FR-03,US-03,AC-03-05,service.update_issue,PATCH /issues/{id},tests/test_issues.py::test_patch_closed_issue_409
+FR-04,US-04,AC-04-01,service.change_status,PATCH /issues/{id}/status,tests/test_issues.py::test_allowed_transitions
+FR-04,US-04,AC-04-02,service.change_status,PATCH /issues/{id}/status,tests/test_issues.py::test_forbidden_transitions_409
+FR-04,US-04,AC-04-03,service.change_status,PATCH /issues/{id}/status,tests/test_issues.py::test_same_status_is_noop
+FR-04,US-04,AC-04-04,service.change_status,PATCH /issues/{id}/status,tests/test_issues.py::test_forbidden_transitions_409
+FR-04,US-04,AC-04-05,schemas.StatusChange,PATCH /issues/{id}/status,tests/test_issues.py::test_invalid_status_value_422
+FR-05,US-05,AC-05-01,service.update_issue,PATCH /issues/{id},tests/test_issues.py::test_assign_and_unassign
+FR-05,US-05,AC-05-02,service.update_issue,PATCH /issues/{id},tests/test_issues.py::test_assign_and_unassign
+FR-05,US-05,AC-05-03,schemas.IssueUpdate,PATCH /issues/{id},tests/test_issues.py::test_unknown_or_wrong_type_assignee_422
+FR-05,US-05,AC-05-04,routes.list_users,GET /users,tests/test_issues.py::test_users_list_two
+FR-06,US-06,AC-06-01,service.add_comment,POST /issues/{id}/comments,tests/test_comments.py::test_add_comment_and_list
+FR-06,US-06,AC-06-02,schemas.CommentCreate,POST /issues/{id}/comments,tests/test_comments.py::test_comment_text_boundaries
+FR-06,US-06,AC-06-03,service.add_comment,POST /issues/{id}/comments,tests/test_comments.py::test_comment_unknown_author_or_issue
+FR-06,US-06,AC-06-04,service.add_comment,POST /issues/{id}/comments,tests/test_comments.py::test_comment_on_closed_issue_allowed
+FR-06,US-06,AC-06-05,db.list_comments,GET /issues/{id}/comments,tests/test_comments.py::test_add_comment_and_list
+FR-07,US-07,AC-07-01,db,all,tests/test_issues.py::test_data_survives_restart
+FR-07,US-07,AC-07-02,routes,all,tests/test_issues.py::test_malformed_json_422
 FR-08,US-08,AC-08-01,classifier (LR4),— (LR4),— (not in scope)
-# Coverage: FR-01..FR-07 with story + criterion + future test = 7/7 = 100%
+# Coverage: FR-01..FR-07 with story + criterion + real test = 7/7 = 100%
