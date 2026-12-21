@@ -1,6 +1,6 @@
 # 01 · UX/UI Design Input Pack — Mini Issue Tracker
 
-Версія: v1.0 (статус: **PROPOSED**, стає APPROVED після контролю B — див. 07_Plan_Review.md).
+Версія: v1.0 (статус: **APPROVED** після контролю B 21.12.2026 — див. 07_Plan_Review.md).
 Джерело **S1** — `SD_Spec.docx` (специфікація викладача, отримана з курсу dl.nure.ua 06.12.2026, файл без змін).
 Типи тверджень: **SOURCE** — дослівно зі S1; **DERIVED** — виведено з кількох місць S1 (з обґрунтуванням); **PROPOSED** — UX-рішення, що потребує погодження (D-ID у 02_Decision_Log.md); **UNRESOLVED** — відкрите питання.
 

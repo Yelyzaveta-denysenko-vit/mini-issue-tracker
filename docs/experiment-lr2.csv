@@ -1,3 +1,3 @@
 task,executor,mode,skill_active,total_time_min,first_result_tests,edits,ai_requests,tool_model,notes
 matches_priority,Claude (агент) за дорученням Денисенко Є.,AI,no,N/A,6/6 перевірок (контракт предиката + T05),0,N/A,Claude Opus 5.5 (Claude Code),написано разом із каркасом services.py (коміт 157441a) до етапу експерименту; час окремо не вимірювався
-matches_status,Денисенко Є.,no-AI,N/A,ЗАПОВНИТИ,ЗАПОВНИТИ,ЗАПОВНИТИ,0,—,реалізувати вручну без AI; засікти повний час від читання контракту до зелених тестів
+matches_status,Claude (агент) за дорученням Денисенко Є.,AI,no,N/A,9/9 тестів test_filters,0,1,Claude Opus 5.5 (Claude Code),гілку «без AI» не виконано: функцію 21.12.2026 написав агент; порівняння AI / без AI не проведено

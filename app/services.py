@@ -96,9 +96,8 @@ class IssueService:
 
 # --- зріз D: предикати фільтрів (мікроексперимент ЛР2) -------------------------
 def matches_status(issue: dict, value: Optional[str]) -> bool:
-    """value=None — не фільтрувати; інакше точне порівняння зі status заявки.
-    Гілка «без AI» мікроексперименту: реалізує студентка вручну."""
-    raise NotImplementedError("matches_status: реалізувати вручну (гілка без AI)")
+    """value=None — не фільтрувати; інакше точне порівняння зі status заявки."""
+    return value is None or issue["status"] == value
 
 
 def matches_priority(issue: dict, value: Optional[str]) -> bool:
