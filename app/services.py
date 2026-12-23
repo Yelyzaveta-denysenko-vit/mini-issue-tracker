@@ -63,6 +63,8 @@ class IssueService:
         """Часткове оновлення (requirements.md, розділ 6). Порядок перевірок 422 → 404 → 409;
         зміни записуються одним UPDATE лише після всіх перевірок (атомарність)."""
         assignee = changes.get("assignee_id")
+        if "priority" in changes:  # M2: пріоритет записується до перевірки виконавця
+            self.db.update_issue(issue_id, {"priority": changes["priority"]})
         if assignee is not None and not self.db.user_exists(assignee):
             raise Invalid("unknown user", field="assignee_id")
         issue = self.get_issue(issue_id)
