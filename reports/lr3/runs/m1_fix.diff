@@ -1,0 +1,13 @@
+diff --git a/app/services.py b/app/services.py
+index 58942db..f56e631 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -28,7 +28,7 @@ class Invalid(ServiceError):
+     code = "validation_error"
+ 
+ 
+-ALLOWED_TRANSITIONS = {("OPEN", "IN_PROGRESS"), ("OPEN", "CLOSED"), ("IN_PROGRESS", "CLOSED"), ("CLOSED", "OPEN")}
++ALLOWED_TRANSITIONS = {("OPEN", "IN_PROGRESS"), ("OPEN", "CLOSED"), ("IN_PROGRESS", "CLOSED")}
+ 
+ 
+ def utc_now() -> str:

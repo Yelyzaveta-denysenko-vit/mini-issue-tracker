@@ -1,0 +1,6 @@
+POST O'Brien: 201 | рядок у БД: [(1, "O'Brien", 7)]
+POST title -> 422 {"error":"validation_error","message":"invalid request","details":[{"field":"title","message":"length must be 3..120 aft
+POST foo -> 422 {"error":"validation_error","message":"invalid request","details":[{"field":"foo","message":"field is not allowed"}]}
+POST priority -> 422 {"error":"validation_error","message":"invalid request","details":[{"field":"priority","message":"Input should be 'low',
+issues після відхилених: 1
+bad json -> 422 {"error":"validation_error","message":"invalid request","details":[{"field":"1","message":"JSON deco

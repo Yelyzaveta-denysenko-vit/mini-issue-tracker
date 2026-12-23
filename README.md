@@ -36,6 +36,6 @@ curl -s "localhost:8000/issues?status=CLOSED&priority=high"
 |---|---|---|
 | ЛР1. Вимоги та проєктування | `lab01-spec` | [docs/lab-01.md](docs/lab-01.md) |
 | ЛР2. Реалізація | `lab02-skill-v0`, `lab02-ai-draft`, `lab02-implemented` | [docs/lab-02.md](docs/lab-02.md) |
-| ЛР3. Тестування | — | — |
+| ЛР3. Тестування | `lab03-verified` | [docs/lab-03.md](docs/lab-03.md) |
 
 Документація: [вимоги](docs/requirements.md) · [архітектура](docs/architecture.md) · [API](docs/api-contract.md) · [простежуваність](docs/traceability.csv) · [AI-журнал](docs/ai-log.md)

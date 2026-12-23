@@ -1,0 +1,5 @@
+R0=108c91b09504b6cbc1bddf93768925a43eb1ad3c T1=d371b3bb36ea5b4d7fb9f91d51bc3630ffe60bca
+R0 patch sha1=-
+M1_reopen_closed patch sha1=8475bae1fa69
+M2_partial_patch patch sha1=1782aebd5bfe
+M3_unsafe_sql_title patch sha1=75607944329a

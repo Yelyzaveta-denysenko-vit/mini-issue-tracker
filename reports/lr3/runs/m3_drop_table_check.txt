@@ -1,0 +1,3 @@
+Save button -> 201
+'; DROP TABLE issues; -- -> 500
+таблиці в БД: ['users', 'issues', 'sqlite_sequence', 'comments'] | GET /issues -> 1

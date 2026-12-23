@@ -1,0 +1,3 @@
+bandit-m3 @ 4fa16dc
+bandit-m3-fixed @ eb377ab
+bandit-r0 @ 108c91b
