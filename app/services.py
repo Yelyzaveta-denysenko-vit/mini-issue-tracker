@@ -28,7 +28,7 @@ class Invalid(ServiceError):
     code = "validation_error"
 
 
-ALLOWED_TRANSITIONS = {("OPEN", "IN_PROGRESS"), ("OPEN", "CLOSED"), ("IN_PROGRESS", "CLOSED")}
+ALLOWED_TRANSITIONS = {("OPEN", "IN_PROGRESS"), ("OPEN", "CLOSED"), ("IN_PROGRESS", "CLOSED"), ("CLOSED", "OPEN")}
 
 
 def utc_now() -> str:
