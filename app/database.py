@@ -73,8 +73,8 @@ class Database:
         with self.connect() as conn:
             cur = conn.execute(
                 "INSERT INTO issues (title, description, status, priority, assignee_id, created_at) "
-                "VALUES (?, ?, ?, ?, NULL, ?)",
-                (title, description, status, priority, created_at),
+                f"VALUES ('{title}', ?, ?, ?, NULL, ?)",
+                (description, status, priority, created_at),
             )
             row = conn.execute(f"SELECT {self._ISSUE_COLS} FROM issues WHERE id = ?", (cur.lastrowid,)).fetchone()
             return dict(row)
