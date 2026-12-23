@@ -1,9 +1,10 @@
-"""T1-доповнення ЛР3: прийняті та виправлені тести з T_AI (reports/lr3/T_AI_raw.py).
-Позначки: [AI] — прийнято без змістовних правок; [AI→змінено] — виправлено після звірки оракула; [студентка] — власний сценарій."""
+"""T1-доповнення ЛР3 (зафіксовано до прогонів на M1–M3).
+Джерело кожного тесту — reports/lr3/oracle_review.md: [AI] — з T_AI (reports/lr3/t-ai-draft.txt) без змістовних правок;
+[AI→змінено] — виправлено після звірки оракула; [агент] — дописано агентом під час рев'ю за карткою ЛР3; [студентка] — власний сценарій."""
 import pytest
 
 
-@pytest.mark.parametrize("title", ["O'Brien", "Don't panic", "It''s fine", "'; DROP TABLE issues; --"])
+@pytest.mark.parametrize("title", ["Save button", "O'Brien", "Don't panic", "It''s fine", "'; DROP TABLE issues; --"])
 def test_title_with_apostrophe_roundtrip(client, title):
     """AC-01-01, перевірка безпеки 'Апостроф у назві'."""
     created = client.post("/issues", json={"title": title})
@@ -70,7 +71,18 @@ def test_closed_issue_unassign_409(client, make_issue):
     assert client.get(f"/issues/{issue['id']}").json()["assignee_id"] == 1
 
 
+def test_patch_priority_kept_when_assignee_unknown(client, make_issue):
+    """[агент] AC-03-02 + AC-05-03, картка M2: medium + відомий виконавець; PATCH priority=high і assignee_id=999
+    → 422, повторний GET показує обидва поля без змін. T0 перевіряв атомарність лише для title."""
+    issue = make_issue(priority="medium")
+    client.patch(f"/issues/{issue['id']}", json={"assignee_id": 1})
+    before = client.get(f"/issues/{issue['id']}").json()
+    assert (before["priority"], before["assignee_id"]) == ("medium", 1)
+    resp = client.patch(f"/issues/{issue['id']}", json={"priority": "high", "assignee_id": 999})
+    assert resp.status_code == 422
+    after = client.get(f"/issues/{issue['id']}").json()
+    assert (after["priority"], after["assignee_id"]) == ("medium", 1)
+    assert after == before
 
-# [студентка] ВЛАСНИЙ СЦЕНАРІЙ — ЗАПОВНИТИ (вимога ЛР3: кожен учасник додає щонайменше один):
-# def test_my_scenario(client, make_issue):
-#     ...
+
+# [студентка] місце для власного сценарію (вимога ЛР3: кожен учасник додає щонайменше один).
