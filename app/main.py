@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from app import schemas
 from app.database import Database
 from app.services import Conflict, Invalid, IssueService, NotFound, ServiceError
+from app.triage import TriageResponse, TriageService
 
 _HTTP = {NotFound: 404, Conflict: 409, Invalid: 422}
 
@@ -27,10 +28,11 @@ def _message(err: dict) -> str:
     return msg.removeprefix("Value error, ")
 
 
-def create_app(db_path: Optional[str] = None) -> FastAPI:
+def create_app(db_path: Optional[str] = None, triage: Optional[TriageService] = None) -> FastAPI:
     db = Database(db_path or os.environ.get("TRACKER_DB", "data/tracker.db"))
     db.init()
     service = IssueService(db)
+    triage = triage or TriageService()  # типово provider=disabled: порада за правилами
     app = FastAPI(title="Mini Issue Tracker", version="0.2.0")
 
     @app.exception_handler(RequestValidationError)
@@ -84,6 +86,11 @@ def create_app(db_path: Optional[str] = None) -> FastAPI:
     @app.get("/issues/{issue_id}/comments", response_model=list[schemas.Comment])
     def list_comments(issue_id: int):
         return service.list_comments(issue_id)
+
+    # --- FR-08 (ЛР4) ----------------------------------------------------------
+    @app.post("/issues/{issue_id}/triage", response_model=TriageResponse)
+    def triage_issue(issue_id: int):
+        return triage.triage(service.get_issue(issue_id))
 
     return app
 

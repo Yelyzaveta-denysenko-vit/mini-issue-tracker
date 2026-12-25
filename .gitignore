@@ -9,3 +9,5 @@ data/*
 .coverage
 htmlcov/
 reports/**/raw/
+!data/category_cards.json
+!data/triage-*.jsonl
