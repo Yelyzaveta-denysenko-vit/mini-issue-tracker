@@ -29,6 +29,10 @@ FR-06,US-06,AC-06-04,service.add_comment,POST /issues/{id}/comments,tests/test_c
 FR-06,US-06,AC-06-05,db.list_comments,GET /issues/{id}/comments,tests/test_comments.py::test_add_comment_and_list,—
 FR-07,US-07,AC-07-01,db,all,tests/test_issues.py::test_data_survives_restart,—
 FR-07,US-07,AC-07-02,routes,all,tests/test_issues.py::test_malformed_json_422,—
-FR-08,US-08,AC-08-01,classifier (LR4),— (LR4),— (not in scope),—
+FR-08,US-08,AC-08-01,triage.TriageService,POST /issues/{id}/triage,— (LR4),tests/test_triage.py::test_valid_answer
+FR-08,US-08,AC-08-02,triage.TriageService,POST /issues/{id}/triage,— (LR4),tests/test_triage.py::test_provider_failures
+FR-08,US-08,AC-08-03,triage.Suggestion,POST /issues/{id}/triage,— (LR4),tests/test_triage.py::test_invalid_output_falls_back
+FR-08,US-08,AC-08-04,main.triage_issue,POST /issues/{id}/triage,— (LR4),tests/test_triage.py::test_unknown_issue_is_404_before_provider_call
+FR-08,US-08,AC-08-05,triage.TriageService._agent,POST /issues/{id}/triage,— (LR4),tests/test_triage.py::test_agent_limits_and_failures
 # Coverage: FR-01..FR-07 with story + criterion + real test = 7/7 = 100%
 # LR3 (T1) also: tests/test_lr3_extra.py::test_error_order_422_before_404, test_error_order_422_before_409 (ПРИП-05); test_status_change_missing_issue_404 (розділ 7); test_patch_description_limit (розділ 4.1)

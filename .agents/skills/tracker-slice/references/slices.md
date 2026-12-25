@@ -30,3 +30,10 @@
 - Читати: docs/requirements.md — розділ 2 (FR-02); docs/api-contract.md — маршрут 4
 - Критерії: docs/requirements.md — US-02 (AC-02-01…03)
 - Сценарії: T04, T05, T06
+
+## E. Рекомендація FR-08
+- Код (app/): triage.py, main.py; дані: data/category_cards.json
+- Тести (tests/): test_triage.py
+- Читати: docs/requirements.md – US-08; docs/api-contract.md – розділ 4
+- Критерії: AC-08-01…05
+- Заборонено: змінювати заявку з triage, читати файли поза картками, виконувати код із відповіді провайдера

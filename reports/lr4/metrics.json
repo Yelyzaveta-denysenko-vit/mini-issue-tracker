@@ -1,0 +1,15 @@
+{
+  "n": 20,
+  "category": 20,
+  "priority": 20,
+  "both": 20,
+  "hit_at_2": 20,
+  "fallback": 20,
+  "raw_valid_share": "N/A",
+  "latency_ms": {
+    "median": 0.0305,
+    "max": 0.43,
+    "n": 20
+  },
+  "errors": []
+}

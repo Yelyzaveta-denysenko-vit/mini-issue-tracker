@@ -36,6 +36,18 @@ curl -s "localhost:8000/issues?status=CLOSED&priority=high"
 |---|---|---|
 | ЛР1. Вимоги та проєктування | `lab01-spec` | [docs/lab-01.md](docs/lab-01.md) |
 | ЛР2. Реалізація | `lab02-skill-v0`, `lab02-ai-draft`, `lab02-implemented` | [docs/lab-02.md](docs/lab-02.md) |
+| ЛР4. AI-компонент | `lab04-triage` | [docs/lab-04.md](docs/lab-04.md) |
 | ЛР3. Тестування | `lab03-verified` | [docs/lab-03.md](docs/lab-03.md) |
+
+## Порада щодо заявки (ЛР4)
+`POST /issues/{id}/triage` повертає категорію, пріоритет і підсумок. Заявку не змінює. Типово працює без моделі, за правилами (`provider=disabled`).
+```bash
+python -m pytest -q                      # T1 разом із тестами ЛР4
+python scripts/evaluate_triage.py        # 20 заявок, Hit@2, A1-A4, базовий режим і агент з MockLLM
+```
+Режим алгоритму задається параметром сервісу: `TriageService(provider, algorithm="base")` або `algorithm="agent"`; `provider=None` вимикає провайдера.
+Демонстрація агента: останні чотири рядки виводу `evaluate_triage.py` або `python -m pytest -q -k agent`.
+
+**Правила.** Категорія: картка з найбільшою кількістю збігів ключових основ (`data/category_cards.json`), за рівності порядок account, backend, frontend, other; без збігів – other. Пріоритет: high – підтверджена втрата даних чи порушення доступу або функція недоступна всім без обхідного шляху; low – усе працює або це побажання; решта – medium.
 
 Документація: [вимоги](docs/requirements.md) · [архітектура](docs/architecture.md) · [API](docs/api-contract.md) · [простежуваність](docs/traceability.csv) · [AI-журнал](docs/ai-log.md)

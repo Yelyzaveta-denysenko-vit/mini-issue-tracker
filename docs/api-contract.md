@@ -118,3 +118,12 @@ POST /issues/1/comments
              {"field": "text", "message": "must not be empty"}]}
 ```
 `POST /issues/999/comments` з коректним тілом → `404 not_found`.
+
+## 4. Порада щодо заявки (FR-08, ЛР4)
+`POST /issues/{id}/triage`, тіло не потрібне. `404`, якщо заявки немає; інакше `200`.
+```json
+{"issue_id": 1, "suggestion": {"category": "frontend", "priority": "low", "summary": "Колір рамки відрізняється від макета."},
+ "source": "mock", "fallback_used": false, "error_code": null, "needs_review": true,
+ "retrieved_card_ids": ["C-FRONTEND"], "latency_ms": 0.05}
+```
+`category`: frontend, backend, account, other. `source`: llm, mock, rule_based. `error_code`: null, timeout, invalid_output, unavailable, disabled. Пріоритет заявки користувач змінює окремим `PATCH /issues/{id}`.
