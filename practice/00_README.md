@@ -13,7 +13,7 @@ AI: Claude Opus 5.5 (Claude Code) замість ChatGPT Free — методик
 | G5 | [08_Figma_Brief_v1.0.md](08_Figma_Brief_v1.0.md) | готово |
 | F1/F2 | [макет у Figma](https://www.figma.com/design/5GvfC1F4FdxcfWlejEeGc8/Mini-Issue-Tracker) | готово: студентка імпортувала `wireframes/*.svg`, екран S-02-A-NEW додав AI-агент |
 | P1 | [клікабельний прототип](https://www.figma.com/proto/5GvfC1F4FdxcfWlejEeGc8/Mini-Issue-Tracker?node-id=1-295&starting-point-node-id=1%3A295&scaling=scale-down) | готово: переходи налаштував AI-агент за 03_Screen_Map |
-| G6 | [09_Review_Defect_Change_Log.md](09_Review_Defect_Change_Log.md) | R-01…R-06 заповнено; R-07 – власна перевірка студентки |
+| G6 | [09_Review_Defect_Change_Log.md](09_Review_Defect_Change_Log.md) | R-01…R-07 заповнено |
 
 ## Wireframes
 `wireframes/` — SVG-кадри S-01, S-02-A, S-02-B, S-02-C, M-01, M-01-V, S-03, REF-01, згенеровані скриптом `make_wireframes.py` за брифом (ручний резервний маршрут, розділ 16 методички). Перетягніть SVG у Figma — шари стануть редагованими векторами й текстом; далі зберіть локальні компоненти та зв'яжіть переходи у вкладці Prototype за 03_Screen_Map, розділ 2.
