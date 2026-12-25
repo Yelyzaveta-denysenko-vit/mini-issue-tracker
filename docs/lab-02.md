@@ -14,9 +14,8 @@ FR-01…FR-07 — усі 9 маршрутів `docs/api-contract.md`; SQLite і�
 | D. Фільтри | `GET /issues?status=&priority=` | `tests/test_filters.py` (T04–T06) |
 
 ## Результат тестів і Ruff
-<!-- ОНОВИТИ після реалізації matches_status: вставити фактичний вивід -->
 ```
-python -m pytest -q          → 62 passed, 4 failed (до реалізації matches_status — гілка «без AI»)
+python -m pytest -q          → 66 passed (тег lab02-implemented)
 python -m ruff check app tests --select E4,E7,E9,F,I → All checks passed!
 ```
 
