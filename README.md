@@ -34,6 +34,7 @@ curl -s "localhost:8000/issues?status=CLOSED&priority=high"
 ## Лабораторні
 | Робота | Тег | Звіт |
 |---|---|---|
+| Практична. Макет і прототип | – | [practice/00_README.md](practice/00_README.md) |
 | ЛР1. Вимоги та проєктування | `lab01-spec` | [docs/lab-01.md](docs/lab-01.md) |
 | ЛР2. Реалізація | `lab02-skill-v0`, `lab02-ai-draft`, `lab02-implemented` | [docs/lab-02.md](docs/lab-02.md) |
 | ЛР4. AI-компонент | `lab04-triage` | [docs/lab-04.md](docs/lab-04.md) |

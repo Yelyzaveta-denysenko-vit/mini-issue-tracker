@@ -11,8 +11,8 @@ AI: Claude Opus 5.5 (Claude Code) замість ChatGPT Free — методик
 | G3 | [04_Screen_Contracts.md](04_Screen_Contracts.md), [05_Traceability.csv](05_Traceability.csv), [06_Test_Cases.md](06_Test_Cases.md) | готово |
 | G4 | [07_Plan_Review.md](07_Plan_Review.md) | AI-рецензія + контроль B (Денисенко Є., 21.12.2026) |
 | G5 | [08_Figma_Brief_v1.0.md](08_Figma_Brief_v1.0.md) | готово |
-| F1/F2 | макет у Figma | готово: студентка імпортувала `wireframes/*.svg`, екран S-02-A-NEW додав AI-агент |
-| P1 | клікабельний прототип у Figma | готово: переходи налаштував AI-агент за 03_Screen_Map |
+| F1/F2 | [макет у Figma](https://www.figma.com/design/5GvfC1F4FdxcfWlejEeGc8/Mini-Issue-Tracker) | готово: студентка імпортувала `wireframes/*.svg`, екран S-02-A-NEW додав AI-агент |
+| P1 | [клікабельний прототип](https://www.figma.com/proto/5GvfC1F4FdxcfWlejEeGc8/Mini-Issue-Tracker?node-id=1-295&starting-point-node-id=1%3A295&scaling=scale-down) | готово: переходи налаштував AI-агент за 03_Screen_Map |
 | G6 | [09_Review_Defect_Change_Log.md](09_Review_Defect_Change_Log.md) | R-01…R-06 заповнено; R-07 – власна перевірка студентки |
 
 ## Wireframes
